@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Mostrador — Gimnasio</title>
+
+    <!-- Tipografías: Cinzel (títulos con identidad vikinga) + Inter (lectura rápida de datos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+
+    <!-- =================================================================
+         ENCABEZADO DE MARCA (ZÓCALO SUPERIOR: LOGO + TÍTULO + FECHA)
+         ================================================================= -->
+    <header class="header">
+        <div class="brand">
+            <div class="brand-logo" title="Logo del gimnasio">
+                <!-- Colocá tu imagen en: src/main/resources/static/img/logo.jpg -->
+                <img src="img/logo.jpg" alt="Logo del gimnasio">
+            </div>
+
+            <div class="brand-text">
+                <!-- Podés cambiar el nombre del gimnasio directamente acá -->
+                <h1>GIMNASIO <span>Aquelarre</span></h1>
+
+            </div>
+        </div>
+
+        <div class="header-meta">
+            <div class="date-pill" aria-label="Fecha actual">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Hoy:</span>
+                <strong id="fecha-hoy">--/--/----</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================
+         TARJETAS DE RESUMEN (INFORMATIVAS, DISEÑO LISO)
+         ================================================================= -->
+    <section class="summary-grid" aria-label="Resumen de socios">
+        <div class="card card-featured">
+            <div class="card-header">
+                    <span class="card-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </span>
+                <span class="card-label">Total socios</span>
+            </div>
+            <div class="card-metric">
+                <span class="card-value" id="count-total">0</span>
+                <span class="card-unit">activos</span>
+            </div>
+            <span class="card-hint">Padrón actual en mostrador</span>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                    <span class="card-icon icon-ok" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </span>
+                <span class="card-label">Al día</span>
+            </div>
+            <div class="card-metric">
+                <span class="card-value" id="count-aldia">0</span>
+                <span class="card-unit" id="pct-aldia">0%</span>
+            </div>
+            <span class="card-hint hint-ok">Cuota vigente</span>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                    <span class="card-icon icon-warn" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </span>
+                <span class="card-label">Pendientes</span>
+            </div>
+            <div class="card-metric">
+                <span class="card-value" id="count-pendientes">0</span>
+                <span class="card-unit" id="pct-pendientes">0%</span>
+            </div>
+            <span class="card-hint hint-warn">Vencidos o sin pagos</span>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                    <span class="card-icon icon-inactive" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="10" y1="15" x2="10" y2="9"></line>
+                            <line x1="14" y1="15" x2="14" y2="9"></line>
+                        </svg>
+                    </span>
+                <span class="card-label">Inactivos</span>
+            </div>
+            <div class="card-metric">
+                <span class="card-value" id="count-inactivos">0</span>
+                <span class="card-unit" id="pct-inactivos">0%</span>
+            </div>
+            <span class="card-hint hint-inactive">Más de 60 días sin venir</span>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         BARRA DE BÚSQUEDA Y BOTÓN PRINCIPAL
+         ================================================================= -->
+    <section class="toolbar">
+        <div class="search-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+                    type="search"
+                    id="input-buscar"
+                    class="search-input"
+                    placeholder="Buscar socio por nombre..."
+                    autocomplete="off"
+            >
+        </div>
+
+        <button id="btn-nuevo-socio" class="btn btn-primary" type="button">
+            + Nuevo Socio
+        </button>
+    </section>
+
+    <!-- =================================================================
+         TABLA PRINCIPAL DE SOCIOS
+         ================================================================= -->
+    <section class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Socio</th>
+                <th>Teléfono</th>
+                <th>Estado</th>
+                <th>Último Pago</th>
+                <th>Vence el</th>
+                <th class="col-actions">Acciones</th>
+            </tr>
+            </thead>
+            <tbody id="tabla-socios">
+            <tr>
+                <td colspan="6" class="empty-state">
+                    Cargando socios...
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="table-footer">
+            <span id="tabla-contador">Mostrando 0 socios</span>
+            <span>Los estados se actualizan automáticamente al registrar pagos</span>
+        </div>
+    </section>
+</div>
+
+<!-- =====================================================================
+     MODAL 1: NUEVO / EDITAR SOCIO
+     ===================================================================== -->
+<dialog id="modal-socio" class="modal">
+    <div class="modal-header">
+        <div>
+            <h2 id="modal-socio-titulo">Nuevo Socio</h2>
+            <p class="modal-subtitle">Carga rápida para el mostrador</p>
+        </div>
+        <button type="button" class="modal-close" data-close aria-label="Cerrar">&times;</button>
+    </div>
+
+    <form id="form-socio">
+        <input type="hidden" id="socio-id">
+
+        <div class="form-group">
+            <label for="socio-nombre">Nombre y Apellido *</label>
+            <input id="socio-nombre" type="text" class="form-control" maxlength="120" placeholder="Ej: Juan Pérez" required>
+        </div>
+
+        <div class="form-group">
+            <label for="socio-telefono">Teléfono (opcional)</label>
+            <input id="socio-telefono" type="text" class="form-control" maxlength="30" placeholder="Ej: 11-5555-0101">
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-close>Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar Socio</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- =====================================================================
+     MODAL 2: REGISTRAR PAGO
+     ===================================================================== -->
+<dialog id="modal-pago" class="modal">
+    <div class="modal-header">
+        <div>
+            <h2>Registrar Pago</h2>
+            <p class="modal-subtitle">Socio: <strong id="pago-socio-nombre"></strong></p>
+        </div>
+        <button type="button" class="modal-close" data-close aria-label="Cerrar">&times;</button>
+    </div>
+
+    <form id="form-pago">
+        <input type="hidden" id="pago-socio-id">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="pago-tipo">Tipo de Pase *</label>
+                <select id="pago-tipo" class="form-control" required>
+                    <option value="MENSUAL" selected>Mensual (30 días)</option>
+                    <option value="DIARIO">Pase Diario (hoy)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="pago-metodo">Medio de Pago *</label>
+                <select id="pago-metodo" class="form-control" required>
+                    <option value="EFECTIVO" selected>Efectivo</option>
+                    <option value="TRANSFERENCIA">Transferencia</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="pago-monto">Monto (opcional)</label>
+                <input id="pago-monto" type="number" class="form-control" min="0" step="0.01" placeholder="Ej: 25000">
+            </div>
+
+            <div class="form-group">
+                <label for="pago-fecha">Fecha de Pago</label>
+                <input id="pago-fecha" type="date" class="form-control">
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-close>Cancelar</button>
+            <button type="submit" class="btn btn-success">Confirmar Pago</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- =====================================================================
+     MODAL 3: HISTORIAL DE PAGOS
+     ===================================================================== -->
+<dialog id="modal-historial" class="modal modal-wide">
+    <div class="modal-header">
+        <div>
+            <h2>Historial de Pagos</h2>
+            <p class="modal-subtitle">Socio: <strong id="historial-socio-nombre"></strong></p>
+        </div>
+        <button type="button" class="modal-close" data-close aria-label="Cerrar">&times;</button>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Fecha Pago</th>
+                <th>Vencimiento</th>
+                <th>Pase</th>
+                <th>Medio</th>
+                <th>Monto</th>
+            </tr>
+            </thead>
+            <tbody id="tabla-historial"></tbody>
+        </table>
+    </div>
+
+    <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close>Cerrar</button>
+    </div>
+</dialog>
+
+<!-- =====================================================================
+     MODAL 4: CONFIRMAR ARCHIVADO (Reemplaza el confirm nativo del navegador)
+     ===================================================================== -->
+<dialog id="modal-confirmar" class="modal">
+    <div class="modal-header">
+        <div>
+            <h2>Archivar Socio</h2>
+            <p class="modal-subtitle">Esta acción oculta al socio del listado diario</p>
+        </div>
+        <button type="button" class="modal-close" data-close aria-label="Cerrar">&times;</button>
+    </div>
+
+    <p class="confirm-text">
+        ¿Querés archivar a <strong id="confirmar-socio-nombre"></strong>?
+        Su historial de pagos se conservará intacto en la base de datos.
+    </p>
+
+    <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close>Cancelar</button>
+        <button type="button" id="btn-confirmar-archivar" class="btn btn-danger-solid">Sí, archivar</button>
+    </div>
+</dialog>
+
+<!-- Notificación flotante (Toast) para avisos y errores -->
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>

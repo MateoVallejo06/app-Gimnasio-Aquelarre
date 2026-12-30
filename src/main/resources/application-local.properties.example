@@ -1,0 +1,7 @@
+# Copia este archivo como "application-local.properties" en esta misma carpeta
+# (src/main/resources/application-local.properties) y completa tus credenciales locales.
+# "application-local.properties" esta en .gitignore y nunca se subira a GitHub.
+
+spring.datasource.url=jdbc:postgresql://localhost:5433/gimnasio_db
+spring.datasource.username=tu_usuario
+spring.datasource.password=tu_password

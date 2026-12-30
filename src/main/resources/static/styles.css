@@ -1,0 +1,720 @@
+/* =====================================================================
+   1. TOKENS DE DISEÑO (Paleta Vikinga según Mini Guía UX/UI)
+      Editá estas variables para ajustar colores o fuentes al instante
+   ===================================================================== */
+:root {
+    /* Tipografías */
+    --font-display: "Cinzel", Georgia, serif;
+    --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* Colores de marca (extraídos del logo) */
+    --brand-gold: #C19B3F;
+    --brand-gold-hover: #BC8C2A;
+    --brand-sand: #B29751;
+    --brand-bronze: #6E5C3E;
+
+    /* Neutros cálidos (Regla 60-30-10) */
+    --bg-body: #11100E;
+    --bg-surface: #1A1815;
+    --bg-surface-elevated: #211E1A;
+    --bg-row-alt: #221F1A;
+    --bg-hover: #2C2720;
+    --border-base: #342E25;
+    --border-strong: #463E31;
+
+    /* Textos */
+    --text-main: #F3EFE6;
+    --text-muted: #A8A092;
+    --text-on-gold: #11100E;
+
+    /* Colores semánticos (sin chocar con el dorado de marca) */
+    --ok-text: #4ADE80;
+    --ok-bg: rgba(34, 197, 94, 0.15);
+    --ok-btn: #1E7E46;
+    --ok-btn-hover: #176638;
+
+    --warn-text: #FB923C;
+    --warn-bg: rgba(234, 88, 12, 0.18);
+
+    --inactive-text: #A8A092;
+    --inactive-bg: rgba(168, 160, 146, 0.16);
+
+    --danger-text: #F87171;
+    --danger-border: #7F1D1D;
+    --danger-bg: #B91C1C;
+    --danger-bg-hover: #991B1B;
+
+    /* Radios y sombras */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.35);
+    --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+/* =====================================================================
+   2. RESET Y BASE GENERAL
+   ===================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-ui);
+    background-color: var(--bg-body);
+    background-image: radial-gradient(
+            ellipse 80% 35% at 50% -10%,
+            rgba(193, 155, 63, 0.08),
+            transparent 70%
+    );
+    color: var(--text-main);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 28px 32px 48px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 1220px;
+    margin: 0 auto;
+}
+
+/* =====================================================================
+   3. ENCABEZADO DE MARCA (LOGO + TÍTULO + FECHA)
+   ===================================================================== */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-base);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Contenedor circular para tu imagen img/logo.jpg */
+.brand-logo {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 2px solid var(--brand-bronze);
+    background: radial-gradient(circle at 35% 30%, #D2AE4E, var(--brand-gold) 55%, #9B7423 100%);
+    box-shadow: 0 0 0 3px rgba(193, 155, 63, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.brand-text h1 {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-main);
+    line-height: 1.2;
+}
+
+.brand-text h1 span {
+    color: var(--brand-gold);
+}
+
+.brand-subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 2px;
+}
+
+.header-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.date-pill {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-base);
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.date-pill strong {
+    color: var(--brand-sand);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =====================================================================
+   4. TARJETAS DE RESUMEN (DISEÑO LISO, SIN SOMBRA NI CLIC)
+   ===================================================================== */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-base);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-featured {
+    background: var(--brand-gold);
+    border-color: var(--brand-gold);
+    color: var(--text-on-gold);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-featured .card-icon {
+    background: rgba(17, 16, 14, 0.14);
+    color: var(--text-on-gold);
+}
+
+.icon-ok {
+    background: var(--ok-bg);
+    color: var(--ok-text);
+}
+
+.icon-warn {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+}
+
+.icon-inactive {
+    background: var(--inactive-bg);
+    color: var(--inactive-text);
+}
+
+.card-label {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.card-featured .card-label {
+    color: rgba(17, 16, 14, 0.85);
+    font-weight: 600;
+}
+
+.card-metric {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+}
+
+.card-value {
+    font-size: 2.15rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+}
+
+.card-featured .card-value {
+    color: var(--text-on-gold);
+}
+
+.card-unit {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.card-featured .card-unit {
+    color: rgba(17, 16, 14, 0.72);
+    font-weight: 600;
+}
+
+.card-hint {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.card-featured .card-hint {
+    color: rgba(17, 16, 14, 0.78);
+}
+
+.hint-ok       { color: var(--ok-text); }
+.hint-warn     { color: var(--warn-text); }
+.hint-inactive { color: var(--inactive-text); }
+
+/* =====================================================================
+   5. BARRA DE HERRAMIENTAS (BUSCADOR + ACCIÓN PRINCIPAL)
+   ===================================================================== */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+    max-width: 460px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 16px 12px 42px;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-base);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 3px rgba(193, 155, 63, 0.2);
+}
+
+/* =====================================================================
+   6. SISTEMA DE BOTONES (JERARQUÍA Y CONTRASTE AAA)
+   ===================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 10px 18px;
+    font-family: var(--font-ui);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    white-space: nowrap;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-sm {
+    padding: 6px 11px;
+    font-size: 0.82rem;
+    gap: 5px;
+}
+
+.btn-primary {
+    background: var(--brand-gold);
+    color: var(--text-on-gold);
+    font-weight: 700;
+    padding: 11px 20px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 14px rgba(193, 155, 63, 0.22);
+}
+
+.btn-primary:hover {
+    background: var(--brand-gold-hover);
+}
+
+.btn-success {
+    background: var(--ok-btn);
+    color: #F3EFE6;
+}
+
+.btn-success:hover {
+    background: var(--ok-btn-hover);
+}
+
+.btn-secondary {
+    background: #2A251E;
+    border-color: var(--border-strong);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background: #363026;
+    border-color: var(--brand-bronze);
+}
+
+.btn-danger {
+    background: transparent;
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+}
+
+.btn-danger:hover {
+    background: var(--danger-bg);
+    border-color: var(--danger-bg);
+    color: #FFFFFF;
+}
+
+.btn-danger-solid {
+    background: var(--danger-bg);
+    color: #FFFFFF;
+}
+
+.btn-danger-solid:hover {
+    background: var(--danger-bg-hover);
+}
+
+/* =====================================================================
+   7. TABLA PRINCIPAL DE SOCIOS
+   ===================================================================== */
+.table-wrapper {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-base);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #151310;
+    border-bottom: 1px solid var(--border-strong);
+}
+
+th, td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-base);
+}
+
+th {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+tbody tr {
+    transition: background-color 0.12s ease;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--bg-row-alt);
+}
+
+tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.num-col {
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.socio-name {
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: 0.96rem;
+}
+
+.socio-note {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+.fecha-vencida {
+    color: var(--warn-text);
+    font-weight: 600;
+}
+
+.col-actions {
+    text-align: right;
+}
+
+.actions-cell {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 36px 18px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+/* =====================================================================
+   8. BADGES DE ESTADO (Semánticos)
+   ===================================================================== */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.badge-AL_DIA {
+    background: var(--ok-bg);
+    color: var(--ok-text);
+}
+
+.badge-PENDIENTE {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+}
+
+.badge-INACTIVO {
+    background: var(--inactive-bg);
+    color: var(--inactive-text);
+}
+
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    background: #151310;
+    border-top: 1px solid var(--border-base);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+/* =====================================================================
+   9. MODALES NATIVOS (<dialog>)
+   ===================================================================== */
+.modal {
+    margin: auto;
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--brand-bronze);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-modal);
+    width: calc(100% - 32px);
+    max-width: 470px;
+    padding: 26px;
+}
+
+.modal-wide {
+    max-width: 680px;
+}
+
+.modal::backdrop {
+    background: rgba(8, 7, 6, 0.78);
+    backdrop-filter: blur(3px);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-base);
+}
+
+.modal-header h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+    color: var(--brand-sand);
+}
+
+.modal-subtitle {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin-top: 3px;
+}
+
+.modal-subtitle strong {
+    color: var(--text-main);
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    line-height: 1;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: var(--text-main);
+    background: var(--bg-hover);
+}
+
+.confirm-text {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.confirm-text strong {
+    color: var(--text-main);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.form-control {
+    width: 100%;
+    padding: 11px 13px;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-body);
+    color: var(--text-main);
+    color-scheme: dark;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 3px rgba(193, 155, 63, 0.2);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-base);
+}
+
+/* =====================================================================
+   10. NOTIFICACIÓN FLOTANTE (TOAST)
+   ===================================================================== */
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--brand-bronze);
+    color: var(--text-main);
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-modal);
+    font-size: 0.9rem;
+    font-weight: 500;
+    z-index: 200;
+    max-width: 360px;
+}
+
+.toast.toast-ok {
+    border-color: var(--ok-btn);
+}
+
+.toast.toast-error {
+    border-color: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+/* =====================================================================
+   11. AJUSTE RESPONSIVE BÁSICO
+   ===================================================================== */
+@media (max-width: 960px) {
+    body { padding: 18px; }
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .header { flex-direction: column; align-items: flex-start; }
+    .table-wrapper { overflow-x: auto; }
+}
